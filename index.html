@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AxisOne TuitionOS</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="header">
+
+        <div>
+
+            <h1>🎓 AxisOne TuitionOS</h1>
+
+            <p class="tagline">
+                Manage Leads. Convert Students.
+            </p>
+
+        </div>
+
+        <button onclick="logout()">
+            Logout
+        </button>
+
+    </div>
+
+    <div class="stats">
+
+        <div class="stat-card total-card">
+            <h3>Total Leads</h3>
+            <h2 id="totalLeads">0</h2>
+        </div>
+
+        <div class="stat-card paid-card">
+            <h3>Paid</h3>
+            <h2 id="paidLeads">0</h2>
+        </div>
+
+        <div class="stat-card rejected-card">
+            <h3>Rejected</h3>
+            <h2 id="rejectedLeads">0</h2>
+        </div>
+
+        <div class="stat-card action-card">
+            <h3>Need Action</h3>
+            <h2 id="needActionLeads">0</h2>
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>⚠ Need Follow Up</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Parent</th>
+                    <th>Student</th>
+                    <th>Days</th>
+                </tr>
+            </thead>
+
+            <tbody id="reminderTable">
+
+            </tbody>
+        </table>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Add Lead</h2>
+
+        <label>Parent Name</label>
+        <input type="text" id="parentName">
+
+        <label>Student Name</label>
+        <input type="text" id="studentName">
+
+        <label>Phone Number</label>
+        <input type="text" id="phone">
+
+        <label>Package</label>
+        <select id="package">
+            <option value="Form 1">Form 1</option>
+            <option value="Form 2">Form 2</option>
+            <option value="Form 3">Form 3</option>
+            <option value="Form 4">Form 4</option>
+            <option value="SPM">SPM</option>
+        </select>
+
+        <label>Status</label>
+        <select id="status">
+            <option value="New">New</option>
+            <option value="Contacted">Contacted</option>
+            <option value="Paid">Paid</option>
+            <option value="Rejected">Rejected</option>
+        </select>
+
+        <button onclick="addLead()">
+            Save Lead
+        </button>
+
+    </div>
+
+    <div class="card">
+
+        <h2>All Leads</h2>
+
+        <input type="text" id="searchInput" placeholder="Search Parent Name..." onkeyup="getLeads()">
+
+        <br><br>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Parent</th>
+                    <th>Student</th>
+                    <th>Phone</th>
+                    <th>Package</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="leadsTable">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js"></script>
+
+</body>
+
+
+</html>
